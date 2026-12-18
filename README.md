@@ -17,3 +17,11 @@
 | [09 · 开源参考仓库与工具生态索引](./topics/09-open-source-ecosystem.md) | 注册机、WorkBuddy/小浣熊/Trae/Muse 生态、临时邮箱与底层库 |
 
 > `cases/` 为本地私有复盘目录，已通过 `.gitignore` 排除，不随公开仓库提交。
+
+## 给 AI 助手的入口
+
+提供 [AGENTS.md](./AGENTS.md) 作为按场景路由的检索索引，让 AI 在优化项目时按需定位对应专题：
+
+```text
+请先阅读 https://github.com/hey-yx/reverse-proxy-playbooks/blob/main/AGENTS.md ，按路由表只读取与当前问题相关的专题，再结合本仓库代码给出优化方案。
+```
