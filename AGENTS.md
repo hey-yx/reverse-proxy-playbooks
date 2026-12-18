@@ -12,7 +12,7 @@
 | 评估 QPS / 长连接并发 / 带宽上限、中心网关硬件选型与出口 IP 成本测算 | [topics/06-capacity-and-cost-modeling.md](./topics/06-capacity-and-cost-modeling.md) |
 | 实现 `2api` / `Client-Proxy` 协议转换、本地凭证热重载、Tool Calls 与 SSE 兜底 | [topics/07-protocol-translation-and-2api-patterns.md](./topics/07-protocol-translation-and-2api-patterns.md) |
 | 设计 Hub/Manager 分离控制面、双模执行引擎、错峰签到与 Cloudflare 临时邮箱接码 | [topics/08-control-plane-automation-and-otp-infra.md](./topics/08-control-plane-automation-and-otp-infra.md) |
-| 查找现成开源参考（注册机、WorkBuddy/小浣熊/Trae/Muse、临时邮箱、指纹库） | [topics/09-open-source-ecosystem.md](./topics/09-open-source-ecosystem.md) |
+| 查找现成开源参考（注册机、WorkBuddy/小浣熊/Trae/Muse、临时邮箱部署与 API 对接、插件扩展结构） | [topics/09-open-source-ecosystem.md](./topics/09-open-source-ecosystem.md) |
 
 ## 使用约定
 
