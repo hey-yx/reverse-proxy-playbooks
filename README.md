@@ -14,5 +14,6 @@
 | [06 · 容量、带宽与成本测算模型](./topics/06-capacity-and-cost-modeling.md) | QPS / 并发 / 带宽公式、网关选型边界、IP 成本分摊 |
 | [07 · 协议转换、`2api` 网关与桌面端逆向模式](./topics/07-protocol-translation-and-2api-patterns.md) | `2api` / `Client-Proxy` 模式、凭证热重载、SSE 兜底与冷却 |
 | [08 · 控制面、自动化保活与接码基建架构](./topics/08-control-plane-automation-and-otp-infra.md) | Hub/Manager 分离、双模执行、错峰保活与临时邮箱接码 |
+| [09 · 开源参考仓库与工具生态索引](./topics/09-open-source-ecosystem.md) | 注册机、WorkBuddy/小浣熊/Trae/Muse 生态、临时邮箱与底层库 |
 
 > `cases/` 为本地私有复盘目录，已通过 `.gitignore` 排除，不随公开仓库提交。
