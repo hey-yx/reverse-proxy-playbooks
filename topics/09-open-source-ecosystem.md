@@ -1,6 +1,6 @@
 # 09 · 开源参考仓库与可复现落地方案
 
-> 收录临时邮箱接码、插件化自动化框架、AI 平台 `2api` 网关及底层指纹/隧道工具的代表性开源项目，并整理各核心组件的可复现部署、配置与接口对接路径（仅供协议研究与工程架构学习）。
+> 仅收录**仍在活跃维护**的开源项目（已过滤停止维护或长期归档仓库），并整理各核心组件的可复现部署、配置与接口对接路径（仅供协议研究与工程架构学习）。
 
 ---
 
@@ -8,7 +8,7 @@
 
 ### 方案 A：`dreamhunter2333/cloudflare_temp_email`（Cloudflare Workers + D1）
 
-* **仓库**：[dreamhunter2333/cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email)（官方快速部署文档：`https://temp-mail-docs.awsl.uk/en/guide/quick-start`）
+* **仓库**：[dreamhunter2333/cloudflare_temp_email](https://github.com/dreamhunter2333/cloudflare_temp_email)（部署文档：`https://temp-mail-docs.awsl.uk/en/guide/quick-start`）
 * **架构**：Cloudflare Email Routing（Catch-All 泛解析）→ Cloudflare Workers（Rust WASM 邮件解析）→ D1（SQLite 持久化）→ REST API / Telegram / SMTP / IMAP。
 * **客户端 / Agent 标准对接流程**（参考仓库内置 `skills/cf-temp-mail-agent-mail/SKILL.md`）：
   1. 在本地创建受限凭据文件（`chmod 600 ~/.cf-temp-mail/credentials.json`），填入部署好的域名与地址 JWT：
@@ -49,7 +49,7 @@
 
 ---
 
-## 2. 插件化自动化框架（部署与扩展结构）
+## 2. 通用自动化框架（部署与扩展结构）
 
 ### 方案 A：`waw666waw666/RegisterHub`（零 Docker 纯 Python 工作台）
 
@@ -82,26 +82,99 @@
 * **插件扩展结构**：
   * `platforms/`：各目标平台适配器（覆盖 ChatGPT、Cursor、Kiro、Trae.ai、Windsurf、Grok 等，支持协议 / Headless / Headed 三模式切换）。
   * `providers/`：解耦的邮箱通道（MoeMail、Cloudflare Worker、DuckMail、TempMail 等）与验证码/接码通道插件。
-  * 可通过导出或推送至配套网关 [lxf746/any2api](https://github.com/lxf746/any2api) 转为 OpenAI / Claude 兼容接口。
-
-### 其他专项参考
-* [lxf746/outlook-auto-register](https://github.com/lxf746/outlook-auto-register) — Microsoft Outlook Fluent Web API 纯协议实现（无浏览器依赖）。
-* [LainsNL/OutlookRegister](https://github.com/LainsNL/OutlookRegister) / [myfanhua/turb-gpt-free-register](https://github.com/myfanhua/turb-gpt-free-register) / [7836246/gpt-auto-register](https://github.com/7836246/gpt-auto-register) / [Pluviobyte/Kiro-auto-register](https://github.com/Pluviobyte/Kiro-auto-register)。
 
 ---
 
-## 3. 特定 AI 平台生态（WorkBuddy / 小浣熊 / Trae / Muse）
+## 3. 特定 AI 平台可复现方案（WorkBuddy / 小浣熊 / Trae / Muse）
 
-| 目标平台 | 自动化 / 注册参考 | `2api` 网关 / 号池 | 签到保活 & 现状备注 |
-| :--- | :--- | :--- | :--- |
-| **WorkBuddy（腾讯）** | [RegisterHub-WorkBuddy](https://github.com/opensosen-ai/RegisterHub-WorkBuddy) | [workbuddy2api-panel](https://github.com/linguo2625469/workbuddy2api-panel)、[Coding2API](https://github.com/RobbsLuo/Coding2API) | [ide-daily-checkin](https://github.com/spirodelazz/ide-daily-checkin)；注：`workbuddy2api-panel` 已于 2026-10-21 归档停更，上游已收紧非官方客户端校验 |
-| **商汤小浣熊** | [RegisterHub-xiaohuanxiong](https://github.com/opensosen-ai/RegisterHub-xiaohuanxiong) | [xiaohuanxiong2api](https://github.com/haoxinyu1/xiaohuanxiong2api)（Go 标准库）、[AgentHub](https://github.com/MUHUIX/AgentHub) | [SigninHub](https://github.com/Ayanguser/SigninHub)（移动端多平台签到） |
-| **Trae** | [OopsTraeRegister](https://github.com/object-1ve/OopsTraeRegister)（`requests` 多线程）、[any-auto-register](https://github.com/lxf746/any-auto-register) | [Coding2API](https://github.com/RobbsLuo/Coding2API)、[AgentHub](https://github.com/MUHUIX/AgentHub) | [ide-daily-checkin](https://github.com/spirodelazz/ide-daily-checkin)、[SigninHub](https://github.com/Ayanguser/SigninHub) |
-| **Meta Muse / Muse Code** | 暂未检索到独立公开自动注册机，可基于 `RegisterHub/sites/` 或 `any-auto-register/platforms/` 扩展 | [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)（支持 Meta 登录与 Muse Code 兼容接口） | 桌面端/控制面参考：[helicon](https://github.com/HarjjotSinghh/helicon)、[mjolnir](https://github.com/BrokkAi/mjolnir) |
+### 3.1 `RobbsLuo/Coding2API`（WorkBuddy Code / TRAE / Qoder / Copilot 等 14 渠道统一网关）
 
-### `2api` 网关常见落地形态（以 `CLIProxyAPI` 与 `workbuddy2api-panel` 为例）
-* **多渠道统一聚合（[router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)）**：将 Kimi Code、Codex、Claude Code、Antigravity、Grok Build、Muse Code 等本地 CLI/OAuth 凭据统一包装为 OpenAI（含 Responses）、Claude、Gemini 兼容端点；桌面端可直接使用配套图形壳 [EasyCLIProxyAPI](https://github.com/router-for-me/EasyCLIProxyAPI)。
-* **Go 单二进制 / Docker 网关（`workbuddy2api-panel` / `Coding2API`）**：通过 OAuth 设备授权（如 `login.sh` 或面板扫码）落盘凭证，对外暴露 `/v1/chat/completions` 与 `/healthz` 探活端点，网关内部实现按 `conversation_id` 的会话粘性、429/404/402 分级冷却与定时活跃/签到排程（技术模式详见 [07](./07-protocol-translation-and-2api-patterns.md) 与 [08](./08-control-plane-automation-and-otp-infra.md)）。
+* **仓库**：[RobbsLuo/Coding2API](https://github.com/RobbsLuo/Coding2API)
+* **协议与调度特性**：
+  * 统一暴露 `/v1/chat/completions`、`/v1/responses`（Codex CLI）、`/v1/messages`（Claude Code）、`/v1beta/models/...`（Gemini SDK）、`/v1/tools/search` 与 Prometheus `/metrics`。
+  * 内置多轮对话会话粘性、出口 IP 粘性（`CREDENTIAL_PROXY_POOL`）、`APP_SECRET` 加密入库、三角色权限与 WorkBuddy Code 成长中心自动任务。
+* **本地启动（Linux / macOS，Python 3.12+ & Node 24+）**：
+  ```bash
+  git clone https://github.com/RobbsLuo/Coding2API.git
+  cd Coding2API
+  uv sync
+  uv run python scripts/create_user.py admin --role admin --init
+  cd web && pnpm install && pnpm build && cd ..
+  APP_SECRET="替换为随机密钥" uv run python -m src.main
+  # 访问 http://127.0.0.1:8000
+  ```
+* **Docker Compose 部署**（注意使用 named volume `coding2api-data`，避免 macOS virtiofs 上损坏 SQLite）：
+  ```bash
+  cat > .env <<'EOF'
+  APP_SECRET=替换为随机密钥
+  PUBLIC_BASE_URL=http://127.0.0.1:8000
+  EOF
+  docker compose up -d --build
+  docker compose exec coding2api python scripts/create_user.py admin --role admin
+  ```
+
+### 3.2 `MUHUIX/AgentHub`（21 渠道号池管家 + 本地网关 + 记忆/技能中枢）
+
+* **仓库**：[MUHUIX/AgentHub](https://github.com/MUHUIX/AgentHub)
+* **定位**：覆盖 Trae / WorkBuddy / 商汤小浣熊 / Qoder / ZCode / Cline 等 21 个渠道的号池管家、统一签到与本地 OpenAI/Anthropic 兼容网关（提供 Windows 桌面版与 Docker Headless 版）。
+* **Docker 版可复现部署**：
+  ```bash
+  git clone https://github.com/MUHUIX/AgentHub.git
+  cd AgentHub
+  cp gateway/.env.example gateway/.env
+  # 编辑 gateway/.env，填入：
+  #   AGENTHUB_SECRET_KEY=<32+字符凭据加密密钥>
+  #   AGENTHUB_ADMIN_TOKEN=<管理面板密码>
+  docker compose up -d
+  ```
+
+### 3.3 商汤小浣熊：`RegisterHub-xiaohuanxiong` → `xiaohuanxiong2api` 闭环
+
+1. **账号获取与导出**：[opensosen-ai/RegisterHub-xiaohuanxiong](https://github.com/opensosen-ai/RegisterHub-xiaohuanxiong)
+   ```bash
+   git clone https://github.com/opensosen-ai/RegisterHub-xiaohuanxiong.git
+   cd RegisterHub-xiaohuanxiong
+   python3 -m pip install -r requirements.txt
+   python3 -m playwright install chromium
+   python main.py doctor
+   ./run_web.sh   # 打开 http://127.0.0.1:18886，注册后在账号资产页导出 JSON
+   ```
+2. **标准 OpenAI 反代（Go 标准库，无第三方依赖）**：[haoxinyu1/xiaohuanxiong2api](https://github.com/haoxinyu1/xiaohuanxiong2api)
+   ```bash
+   git clone https://github.com/haoxinyu1/xiaohuanxiong2api.git
+   cd xiaohuanxiong2api
+   cp config.example.json config.json   # 注意：未知键会导致启动失败
+   mkdir -p data
+   # 将上一步导出的账号或 access_token / refresh_token 填入 data/accounts.json
+   go run .
+   ```
+
+### 3.4 WorkBuddy：`RegisterHub-WorkBuddy`
+
+* **仓库**：[opensosen-ai/RegisterHub-WorkBuddy](https://github.com/opensosen-ai/RegisterHub-WorkBuddy)
+* **启动与产出**：
+  ```bash
+  git clone https://github.com/opensosen-ai/RegisterHub-WorkBuddy.git
+  cd RegisterHub-WorkBuddy
+  python3 -m venv .venv
+  .venv/bin/pip install -r requirements.txt
+  .venv/bin/python main.py doctor
+  .venv/bin/python web_console.py --port 8765   # 访问 http://127.0.0.1:8765
+  ```
+* **输出格式**：支持导出 `workbuddy-desktop-ai.info`、`magpie_workbuddy_ai_auth.json`、`workbuddy_auth.json` 等桌面/插件凭据文件；国内版走 `workbuddy.cn` Keycloak 短信链路，海外版走 `workbuddy.ai` + X OAuth。
+
+### 3.5 Trae / 统一签到保活
+
+* **号池与 `2api`**：`RobbsLuo/Coding2API`、`MUHUIX/AgentHub`、`lxf746/any-auto-register`（内置 `Trae.ai` 平台适配器）。
+* **每日签到保活**：
+  * [spirodelazz/ide-daily-checkin](https://github.com/spirodelazz/ide-daily-checkin) — WorkBuddy + Qoder + Trae CN 三合一 Windows 计划任务签到。
+  * [Ayanguser/SigninHub](https://github.com/Ayanguser/SigninHub) — 手机端多平台（WorkBuddy、Trae Solo、Qoder、小浣熊等）一键签到助手。
+
+### 3.6 Meta Muse / Muse Code
+
+* **`2api` 聚合网关**：[router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)（60k+ Stars，持续活跃；支持 Meta 登录与 Muse Code、Claude Code、Codex、Antigravity、Kimi Code、Grok Build 等包装为标准 OpenAI / Claude / Gemini API；桌面端可用 [EasyCLIProxyAPI](https://github.com/router-for-me/EasyCLIProxyAPI)）。
+* **客户端与控制面参考**：[HarjjotSinghh/helicon](https://github.com/HarjjotSinghh/helicon)（Muse Code 桌面端）、[BrokkAi/mjolnir](https://github.com/BrokkAi/mjolnir)（ACP 多 Agent 控制面）。
+* **自动化注册说明**：GitHub 暂未检索到独立的 Muse 公开自动注册机，可基于 `RegisterHub/sites/` 或 `any-auto-register/platforms/` 扩展。
 
 ---
 
