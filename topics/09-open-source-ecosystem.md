@@ -184,6 +184,25 @@
 * **客户端与控制面参考**：[HarjjotSinghh/helicon](https://github.com/HarjjotSinghh/helicon)（Muse Code 桌面端）、[BrokkAi/mjolnir](https://github.com/BrokkAi/mjolnir)（ACP 多 Agent 控制面）。
 * **自动化注册说明**：GitHub 暂未检索到独立的 Muse 公开自动注册机，可基于 `RegisterHub/sites/` 或 `any-auto-register/platforms/` 扩展。
 
+### 3.7 Arena.ai / LMArena 网页反代
+
+* [DaBinBinah/arena-ai-bridge](https://github.com/DaBinBinah/arena-ai-bridge) — 零依赖 Node.js/Bun 的 Magpie / OpenCode 插件与独立本地网关（默认 `127.0.0.1:28191`）。通过本机 Chrome/Edge/Brave 独立 Profile + 随机 CDP 端口做同源流式 `fetch()`，动态拉取 `/nextjs-api/model-catalog`，解析 `ag:`/`a0:`/`a2:`/`ak:`/`ac:`/`a3:` 流式帧并支持 `<client_tool_call>` 跨分片工具调用桥接。
+  ```bash
+  npx arena-bridge-doctor            # 环境与模型目录诊断
+  npx arena-bridge-api --browser-login
+  npx arena-bridge-api               # 启动 OpenAI / Anthropic 兼容网关
+  ```
+* [CloudWaddie/LMArenaBridge](https://github.com/CloudWaddie/LMArenaBridge)（★423，2026-12 活跃）— LMArena 网页转 OpenAI 兼容接口参考实现。
+
+### 3.8 高价值新锐网关、可观测面板与切号工作台
+
+* [zyycn/codex-proxy-rs](https://github.com/zyycn/codex-proxy-rs)（Rust，★1.6k）— 多平台自托管代理网关（Codex / Grok / Antigravity），含 WebSocket 协议支持与独立插件 SDK。
+* [cpamp-hq/cpamp](https://github.com/cpamp-hq/cpamp)（Go，★4.2k）— CLIProxyAPI 自托管控制面与可观测性看板：提供 Full Mode（独立随机控制/推理前缀 + SQLite 脱敏追踪 + `models.dev` 优先计价）与零开销单文件 Panel Lite（`:8317/management.html`）。
+* [Soju06/codex-lb](https://github.com/Soju06/codex-lb)（Python/FastAPI，★3.5k）— 多账号负载均衡与按 Key 限流/成本看板，内置 `1455` OAuth 回调与 `2455` 服务端口（支持 `uvx codex-lb` 或 Docker）。
+* [qixing-jk/all-api-hub](https://github.com/qixing-jk/all-api-hub)（TypeScript 浏览器扩展，★5.1k）— 面向 New-API / Sub2API 中转站的一站式资产管理（余额、自动签到、比价、健康检测）。
+* [NextAgentX/qoder-trae-workbuddy-switch](https://github.com/NextAgentX/qoder-trae-workbuddy-switch)（Rust/Tauri，★688）— WorkBuddy / CodeBuddy / TraeWork / Qoder 6 作用域切号、失败自动回滚与本地兼容接口（注意 PolyForm Noncommercial 许可）。
+* [misakano7545/workbuddy2api-panel](https://github.com/misakano7545/workbuddy2api-panel)（Go，★2.1k）— 原仓停更后的活跃接管分支。
+
 ---
 
 ## 4. 底层基建库（与专题 01–04 联动）
