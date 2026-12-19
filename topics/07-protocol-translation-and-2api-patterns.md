@@ -50,3 +50,21 @@
 
 * **解析 `Retry-After`**：上游返回 `429` 时优先读取响应头 `Retry-After`（秒数或 HTTP-date）写入该凭证的 `cooldown_until`，未提供时再回退到指数退避 + 随机抖动。
 * **一账号一代理槽位 + 设备隔离**：为号池中的每个凭证持久化绑定专属的 `(proxy_url, device_id, user_agent_profile)` 三元组，切忌多个高频账号共用同一动态出口与同一设备指纹。
+
+---
+
+## 5. 原生协议直连、WebView 容器隔离与轻量双模（参考 `ldjx7/multi-agent-account-manager`）
+
+相比只靠无头浏览器多开（内存极高）或单纯 HTTP 逆向（遇复杂风控容易断），多账号桌面/移动端工作台（如「叠号」）演化出了一套更均衡的工程模式：
+
+1. **三层加密/实时协议直连 + 异常回退 WebView**
+   * 对支持长连接或私有信封的上游，直接实现原生协议轻量会话（如 GraphQL + `Noise_XX_25519_AESGCM_SHA256` 加密 WebSocket + Protobuf、RPC + Socket.IO、`aeon` 等），仅在登录授权、验证码或风控受限时平滑回退至内置 WebView，显著降低内存占用。
+2. **OS 原生多账号容器隔离**
+   * macOS / iOS（17+）：为每个账号分配独立 UUID 的 `WKWebsiteDataStore`。
+   * Windows：独立 WebView2 `UserDataFolder`。
+   * Android：独立 WebView `MULTI_PROFILE`。
+3. **系统浏览器 PKCE + Loopback OAuth 免粘贴登录**
+   * 拉起系统默认浏览器完成授权，通过本地回环回调（如 `localhost:1455`）自动接住 `code` 并写入隔离容器 Cookie，避免让用户手动抓包复制 Token。
+4. **双层链式代理与粘性会话模板**
+   * 支持 `前置线路 → 落地 IP` 二级中转（无需全局开系统代理即可经前置节点访问落地代理）。
+   * 支持动态代理占位符模板：按账号固定 `{account}`、按会话粘性 `{session}`、每次请求换 IP `{rand}`，并配合「同代理仅保活当前活跃账号」减少同 IP 并发风控。

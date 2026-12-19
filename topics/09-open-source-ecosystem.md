@@ -163,10 +163,18 @@
   ```
 * **输出格式**：支持导出 `workbuddy-desktop-ai.info`、`magpie_workbuddy_ai_auth.json`、`workbuddy_auth.json` 等桌面/插件凭据文件；国内版走 `workbuddy.cn` Keycloak 短信链路，海外版走 `workbuddy.ai` + X OAuth。
 
-### 3.5 Trae / 统一签到保活
+### 3.5 Trae / WorkBuddy 多合一面板、Cockpit Tools 与签到保活
 
-* **号池与 `2api`**：`RobbsLuo/Coding2API`、`MUHUIX/AgentHub`、`lxf746/any-auto-register`（内置 `Trae.ai` 平台适配器）。
-* **每日签到保活**：
+* **WorkBuddy / CodeBuddy 补充活跃仓库（对照账号导出生态补齐）**：
+  * [niyouqianma/workbuddy2api-hub](https://github.com/niyouqianma/workbuddy2api-hub) — WorkBuddy2API-Hub 多账号 OpenAI 兼容本地网关（另有 Go 原生版 `workbuddy2api-hub-go`）。
+  * [EchoPing07/Buddy-2API-Go](https://github.com/EchoPing07/Buddy-2API-Go) — 将 WorkBuddy / CodeBuddy 转为 OpenAI 兼容 API 的 Go 实现。
+  * [maiphucgiang/codebuddy2api](https://github.com/maiphucgiang/codebuddy2api) — CodeBuddy 订阅转本地 OpenAI API 网关。
+  * [xu20060420fan-cell/workbuddy2api-trae-qoder-minimax-panel](https://github.com/xu20060420fan-cell/workbuddy2api-trae-qoder-minimax-panel) — 覆盖 WorkBuddy / CodeBuddy / Trae / Qoder / MiniMax / 豆包 / CodeArts 的统一网关与签到保活面板。
+* **跨平台 IDE / AI 账号管家**：
+  * [jlcodes99/cockpit-tools](https://github.com/jlcodes99/cockpit-tools)（22k+ Stars）— 通用 AI IDE 账号管理工具（Antigravity / Codex / Copilot / Windsurf / Kiro / Cursor / Gemini CLI / CodeBuddy），支持多账号切换、配额监控、自动唤醒与多开实例。
+  * [ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager)（叠号）— 基于 Tauri 2 的跨平台（macOS / Windows / Android / iOS）多账号隔离与多智能体群聊工作台，原生协议直连 Muse / Hark / Cue / 小豆 / ChatGPT Dot，支持独立 `WKWebsiteDataStore` / WebView2 隔离、内置 `sing-box` 代理池、双层链式代理与多端加密同步（详见[专题 07](./07-protocol-translation-and-2api-patterns.md)）。
+* **号池与每日签到保活**：
+  * `RobbsLuo/Coding2API`、`MUHUIX/AgentHub`、`lxf746/any-auto-register`（内置 `Trae.ai` 平台适配器）。
   * [spirodelazz/ide-daily-checkin](https://github.com/spirodelazz/ide-daily-checkin) — WorkBuddy + Qoder + Trae CN 三合一 Windows 计划任务签到。
   * [Ayanguser/SigninHub](https://github.com/Ayanguser/SigninHub) — 手机端多平台（WorkBuddy、Trae Solo、Qoder、小浣熊等）一键签到助手。
 
