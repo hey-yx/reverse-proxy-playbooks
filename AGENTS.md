@@ -13,6 +13,7 @@
 | 实现 `2api` / `Client-Proxy` 协议转换、本地凭证热重载、Tool Calls 与 SSE 兜底 | [topics/07-protocol-translation-and-2api-patterns.md](./topics/07-protocol-translation-and-2api-patterns.md) |
 | 设计 Hub/Manager 分离控制面、双模执行引擎、错峰签到与 Cloudflare 临时邮箱接码 | [topics/08-control-plane-automation-and-otp-infra.md](./topics/08-control-plane-automation-and-otp-infra.md) |
 | 查找现成开源参考（注册机、WorkBuddy/小浣熊/Trae/Muse、临时邮箱部署与 API 对接、插件扩展结构） | [topics/09-open-source-ecosystem.md](./topics/09-open-source-ecosystem.md) |
+| 参考某个具体开源项目的源码目录边界、关键模块与踩坑点（非通用概念） | [projects/README.md](./projects/README.md)（先查索引，再读单篇报告） |
 
 ## 使用约定
 
