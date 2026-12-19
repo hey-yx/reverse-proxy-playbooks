@@ -2,7 +2,7 @@
 
 > 与 `topics/`（通用方法论）互补：按**单个真实开源仓库**做**自包含快照拆解**（保留真实目录边界、协议格式、算法原理、坑点与取舍），确保即便上游仓库删除或失效，仍可直接供 AI 与开发者参考。
 
-## 已完成拆解（7 篇）
+## 已完成拆解（10 篇 · 首批清单已全部清零）
 
 | 仓库 | 技术栈 | 核心看点 | 报告 |
 | :--- | :--- | :--- | :--- |
@@ -13,9 +13,6 @@
 | `NextAgentX/qoder-trae-workbuddy-switch` | Rust (`crates/`) + Tauri + React | 3×2 共 6 作用域隔离、原子写失败回滚、待办驱动概览、桌面/Docker 双入口 | [NextAgentX--qoder-trae-workbuddy-switch.md](./NextAgentX--qoder-trae-workbuddy-switch.md) |
 | `qixing-jk/all-api-hub` | TS + WXT 浏览器扩展 | 浏览器扩展复用会话聚合中转站余额/签到/比价、`knip` + 双端 E2E 门禁 | [qixing-jk--all-api-hub.md](./qixing-jk--all-api-hub.md) |
 | `RobbsLuo/Coding2API` | Python/uv + SQLite + Vue | 14 渠道统一网关、多因子选号排序、过载不罚号、503 成因拆解、错误信封分路 | [RobbsLuo--Coding2API.md](./RobbsLuo--Coding2API.md) |
-
-## 待拆解候选
-
-- [ ] `ldjx7/multi-agent-account-manager` — Tauri 2 + `Noise_XX` 加密 WS + 原生容器隔离 + 内置 `sing-box`
-- [ ] `dreamhunter2333/cloudflare_temp_email` — Cloudflare Email Routing + D1 分片存储 + `postal-mime` 解析
-- [ ] `waw666waw666/RegisterHub` — 零依赖纯 Python Studio 工作台与 AI Agent 24 工具 DAG 引擎
+| `ldjx7/multi-agent-account-manager` | Tauri 2（Rust）+ React + `sing-box` | 原生协议直连 + WebView 回退、OS 容器隔离、二级中转链、多 Agent 群聊 | [ldjx7--multi-agent-account-manager.md](./ldjx7--multi-agent-account-manager.md) |
+| `dreamhunter2333/cloudflare_temp_email` | CF Workers + D1 + `postal-mime` | 完整 D1 分片表结构、`receiveEmail`/`storeRawMail` 链路、JWT 对接规范 | [dreamhunter2333--cloudflare_temp_email.md](./dreamhunter2333--cloudflare_temp_email.md) |
+| `waw666waw666/RegisterHub` | Python 标准库 + Playwright + SQLite | `tool_dag.py` 只读并发引擎、三级选型铁律、永久小时账本、双池与流式熔断 | [waw666waw666--RegisterHub.md](./waw666waw666--RegisterHub.md) |
