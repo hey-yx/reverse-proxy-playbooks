@@ -15,7 +15,6 @@
 | [07 · 协议转换、`2api` 网关与桌面端逆向模式](./topics/07-protocol-translation-and-2api-patterns.md) | `2api` / `Client-Proxy` 模式、凭证热重载、SSE 兜底与冷却 |
 | [08 · 控制面、自动化保活与接码基建架构](./topics/08-control-plane-automation-and-otp-infra.md) | Hub/Manager 分离、双模执行、错峰保活与临时邮箱接码 |
 | [09 · 开源参考仓库与工具生态索引](./topics/09-open-source-ecosystem.md) | 注册机、WorkBuddy/小浣熊/Trae/Muse 生态、临时邮箱与底层库 |
-| [`projects/` · 逐项目深度拆解](./projects/README.md) | 单个活跃仓库的源码目录边界、模块职责、关键坑点与借鉴点 |
 
 > `cases/` 为本地私有复盘目录，已通过 `.gitignore` 排除，不随公开仓库提交。
 

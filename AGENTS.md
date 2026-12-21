@@ -13,11 +13,9 @@
 | 实现 `2api` / `Client-Proxy` 协议转换、本地凭证热重载、Tool Calls 与 SSE 兜底 | [topics/07-protocol-translation-and-2api-patterns.md](./topics/07-protocol-translation-and-2api-patterns.md) |
 | 设计 Hub/Manager 分离控制面、双模执行引擎、错峰签到与 Cloudflare 临时邮箱接码 | [topics/08-control-plane-automation-and-otp-infra.md](./topics/08-control-plane-automation-and-otp-infra.md) |
 | 查找现成开源参考（注册机、WorkBuddy/小浣熊/Trae/Muse、临时邮箱部署与 API 对接、插件扩展结构） | [topics/09-open-source-ecosystem.md](./topics/09-open-source-ecosystem.md) |
-| 参考某个具体开源项目的源码目录边界、关键模块与踩坑点（非通用概念） | [projects/README.md](./projects/README.md)（先查索引，再读单篇报告） |
 
 ## 使用与维护约定（含简洁度预算）
 
 1. 优先用上表定位 1–2 篇最相关专题后再给改造方案，避免泛泛而谈。
 2. `cases/` 为用户本地私有复盘目录（已 `.gitignore`），若本地存在且当前任务明确涉及对应项目，再按需读取。
-3. **自包含原则**：新增 `projects/` 拆解报告时必须把核心目录、协议格式、算法逻辑与坑点直接写进文档，禁止只贴外链——防止上游仓库删除/失效后知识丢失。
-4. **简洁度预算**（借鉴 `codex-lb` 的 `PRINCIPLES.md`）：`README.md` 保持在 40 行以内，只放定位、目录索引与 AI 入口；新增内容一律沉入 `topics/` 或 `projects/`，不往首页堆砌细节。
+3. **简洁度预算**（借鉴 `codex-lb` 的 `PRINCIPLES.md`）：`README.md` 保持在 40 行以内，只放定位、目录索引与 AI 入口；新增内容一律沉入 `topics/`，不往首页堆砌细节。
